@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J.A.R.V.I.S. Command Center</title>
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Futuristic Border Grid Overlay -->
+  <div class="grid-overlay"></div>
+
+  <!-- Main Grid Container -->
+  <div class="dashboard-container">
+
+    <!-- Top Telemetry Header -->
+    <header class="dashboard-header hud-panel">
+      <div class="header-logo">
+        <span class="logo-pulse"></span>
+        <h1>J.A.R.V.I.S. <span>OPERATING SYSTEM v2.0</span></h1>
+      </div>
+      <div class="header-telemetry">
+        <div class="telemetry-item"><span class="label">CORE ENGINE:</span> <span class="val green-text">NOMINAL</span></div>
+        <div class="telemetry-item"><span class="label">SECURE LINK:</span> <span class="val cyan-text">ESTABLISHED</span></div>
+        <div class="telemetry-item"><span class="label">AGENT UPTIME:</span> <span class="val">99.98%</span></div>
+        <div class="telemetry-item time-display"><span class="label">SYSTEM CLOCK:</span> <span class="val" id="clock-display">00:00:00 AM</span></div>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <div class="dashboard-main-grid">
+      <!-- Left Column: Agent Roster -->
+      <aside class="agent-sidebar hud-panel">
+        <div class="sidebar-header"><h2><span class="icon">📁</span> COGNITIVE ROSTER</h2>
+          <div class="search-box"><input type="text" id="agent-search" placeholder="Search cognitive skills..."></div>
+        </div>
+        <div class="agent-list" id="agent-roster"><!-- Populated dynamically via app.js --></div>
+      </aside>
+
+      <!-- Center Column: Primary Interface & Workspaces -->
+      <main class="console-workspace hud-panel" id="console-workspace">
+        <!-- Active Agent Indicator Bar -->
+        <div class="workspace-header">
+          <div class="active-agent-badge" id="active-agent-badge"><span class="badge-icon">⚡</span>
+            <div><h3 id="workspace-title">Command Center Agent</h3><p id="workspace-subtitle">Central Coordination Portal</p></div>
+          </div>
+          <div class="workspace-actions"><button class="action-btn" id="btn-back-to-cc" style="display: none;">Return to Command Center</button><span class="connection-status"><span class="pulse-dot"></span> DIRECT CHANNEL</span></div>
+        </div>
+        <!-- WORKSPACE CONTENT SLIDES -->
+        <div class="workspace-viewport">
+          <!-- 1. Command Center Workspace (Default) -->
+          <div class="workspace-panel active" id="workspace-cc">
+            <div class="cc-intro"><p class="matrix-text">Initiate operation or query the multi-agent network. Selected agents will coordinate deliverables based on the Jarvis schema.</p>
+              <!-- Quick Actions -->
+              <div class="quick-prompts-grid">
+                <div class="quick-card" onclick="triggerPreset('Build a Jarvis startup')"><div class="card-icon">🚀</div><h4>Build a Jarvis Startup</h4><p>Coordinates Research, Strategy, AI Engineering, Dev, UI/UX, and Finance.</p></div>
+                <div class="quick-card" onclick="triggerPreset('Plan my entire day')"><div class="card-icon">📅</div><h4>Plan My Day</h4><p>Integrates Productivity, Learning, and Financial tasks into one schedule.</p></div>
+                <div class="quick-card" onclick="triggerPreset('Audit application security')"><div class="card-icon">🛡️</div><h4>Audit Security</h4><p>Cybersecurity scans repository modules and Software Engineering builds patches.</p></div>
+              </div>
+            </div>
+            <!-- Collaboration Visualizer (Graph) -->
+            <div class="collab-graph-container" id="collab-graph-container" style="display: none;"><h4>COGNITIVE ORCHESTRATION TIMELINE</h4><div class="collab-pipeline" id="collab-pipeline"><!-- Connected nodes appear here dynamically --></div></div>
+            <!-- Chat Output Interface -->
+            <div class="chat-container"><div class="chat-history" id="chat-history"><div class="chat-msg system"><div class="msg-sender">SYSTEM CORE</div><div class="msg-content">Jarvis Multi-Agent core loaded. Standby for queries...</div></div></div>
+              <!-- Input Bar -->
+              <div class="chat-input-wrapper"><input type="text" id="chat-input" placeholder="Address your request to JARVIS command system..."><button class="send-btn" id="chat-send-btn"><span>SEND COMMAND</span></button></div>
+            </div>
+          </div>
+          <!-- Additional workspaces omitted for brevity -->
+        </div>
+      </main>
+
+      <!-- Right Column: Visualizer Core & System Telemetry -->
+      <aside class="right-telemetry-sidebar hud-panel">
+        <!-- Jarvis Core -->
+        <div class="core-hologram-wrapper"><h4>JARVIS CENTRAL CORE</h4><canvas id="core-hologram" width="220" height="220"></canvas><div class="core-details"><p>INTELLIGENCE LEVEL: <span class="cyan-text">S-CLASS</span></p><p>COGNITION RATE: <span class="pulse-text">847 TFLOPS</span></p></div></div>
+        <!-- Terminal Logs -->
+        <div class="terminal-logs-wrapper"><div class="terminal-header"><span>SYSTEM CONSOLE FEED</span><span class="green-text pulse-text">● LIVE</span></div><div class="terminal-feed" id="terminal-feed-logs"><!-- Simulated console telemetry streams here --></div></div>
+        <!-- System Alerts -->
+        <div class="alerts-wrapper"><h4>THREAT LEVEL & ALERTS</h4><div class="alert-box low-threat" id="threat-indicator-box"><div class="alert-title">LEVEL: MINIMAL</div><p id="threat-desc-text">All parameters check out stable. System firewalls operating securely.</p></div></div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script src="agent-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

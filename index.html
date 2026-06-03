@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J.A.R.V.I.S. Command Center</title>
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Futuristic Border Grid Overlay -->
+  <div class="grid-overlay"></div>
+
+  <!-- Main Grid Container -->
+  <div class="dashboard-container">
+
+    <!-- Top Telemetry Header -->
+    <header class="dashboard-header hud-panel">
+      <div class="header-logo">
+        <span class="logo-pulse"></span>
+        <h1>J.A.R.V.I.S. <span>OPERATING SYSTEM v2.0</span></h1>
+      </div>
+      <div class="header-telemetry">
+        <div class="telemetry-item">
+          <span class="label">CORE ENGINE:</span>
+          <span class="val green-text">NOMINAL</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="label">SECURE LINK:</span>
+          <span class="val cyan-text">ESTABLISHED</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="label">AGENT UPTIME:</span>
+          <span class="val">99.98%</span>
+        </div>
+        <div class="telemetry-item time-display">
+          <span class="label">SYSTEM CLOCK:</span>
+          <span class="val" id="clock-display">00:00:00 AM</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <div class="dashboard-main-grid">
+
+      <!-- Left Column: Agent Roster -->
+      <aside class="agent-sidebar hud-panel">
+        <div class="sidebar-header">
+          <h2><span class="icon">📁</span> COGNITIVE ROSTER</h2>
+          <div class="search-box">
+            <input type="text" id="agent-search" placeholder="Search cognitive skills...">
+          </div>
+        </div>
+        <div class="agent-list" id="agent-roster">
+          <!-- Populated dynamically via app.js -->
+        </div>
+      </aside>
+
+      <!-- Center Column: Primary Interface & Workspaces -->
+      <main class="console-workspace hud-panel" id="console-workspace">
+        
+        <!-- Active Agent Indicator Bar -->
+        <div class="workspace-header">
+          <div class="active-agent-badge" id="active-agent-badge">
+            <span class="badge-icon">⚡</span>
+            <div>
+              <h3 id="workspace-title">Command Center Agent</h3>
+              <p id="workspace-subtitle">Central Coordination Portal</p>
+            </div>
+          </div>
+          <div class="workspace-actions">
+            <button class="action-btn" id="btn-back-to-cc" style="display: none;">Return to Command Center</button>
+            <span class="connection-status"><span class="pulse-dot"></span> DIRECT CHANNEL</span>
+          </div>
+        </div>
+
+        <!-- WORKSPACE CONTENT SLIDES -->
+        <div class="workspace-viewport">
+
+          <!-- 1. Command Center Workspace (Default) -->
+          <div class="workspace-panel active" id="workspace-cc">
+            <div class="cc-intro">
+              <p class="matrix-text">Initiate operation or query the multi-agent network. Selected agents will coordinate deliverables based on the Jarvis schema.</p>
+              
+              <!-- Quick Actions -->
+              <div class="quick-prompts-grid">
+                <div class="quick-card" onclick="triggerPreset('Build a Jarvis startup')">
+                  <div class="card-icon">🚀</div>
+                  <h4>Build a Jarvis Startup</h4>
+                  <p>Coordinates Research, Strategy, AI Engineering, Dev, UI/UX, and Finance.</p>
+                </div>
+                <div class="quick-card" onclick="triggerPreset('Plan my entire day')">
+                  <div class="card-icon">📅</div>
+                  <h4>Plan My Day</h4>
+                  <p>Integrates Productivity, Learning, and Financial tasks into one schedule.</p>
+                </div>
+                <div class="quick-card" onclick="triggerPreset('Audit application security')">
+                  <div class="card-icon">🛡️</div>
+                  <h4>Audit Security</h4>
+                  <p>Cybersecurity scans repository modules and Software Engineering builds patches.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collaboration Visualizer (Graph) -->
+            <div class="collab-graph-container" id="collab-graph-container" style="display: none;">
+              <h4>COGNITIVE ORCHESTRATION TIMELINE</h4>
+              <div class="collab-pipeline" id="collab-pipeline">
+                <!-- Connected nodes appear here dynamically -->
+              </div>
+            </div>
+
+            <!-- Chat Output Interface -->
+            <div class="chat-container">
+              <div class="chat-history" id="chat-history">
+                <div class="chat-msg system">
+                  <div class="msg-sender">SYSTEM CORE</div>
+                  <div class="msg-content">Jarvis Multi-Agent core loaded. Standby for queries...</div>
+                </div>
+              </div>
+              
+              <!-- Input Bar -->
+              <div class="chat-input-wrapper">
+                <input type="text" id="chat-input" placeholder="Address your request to JARVIS command system...">
+                <button class="send-btn" id="chat-send-btn">
+                  <span>SEND COMMAND</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Research Agent Workspace -->
+          <div class="workspace-panel" id="workspace-research">
+            <div class="agent-panel-grid">
+              <div class="panel-section">
+                <h4>Dynamic Competitive Market Report</h4>
+                <div class="input-row">
+                  <input type="text" id="research-topic" placeholder="e.g. Electric Vehicle batteries, edge computing...">
+                  <button class="action-btn" onclick="runResearchScanner()">Run Market Analysis</button>
+                </div>
+                <div class="report-preview hud-inner-panel" id="research-report-view">
+                  <div class="placeholder-text">Enter a research topic to generate a dynamic comparison and SWOT matrix.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Software Engineering Agent Workspace -->
+          <div class="workspace-panel" id="workspace-software">
+            <div class="code-workspace-container">
+              <!-- Code Sidebar -->
+              <div class="code-sidebar">
+                <div class="sidebar-title">REPOSITORY TREE</div>
+                <ul class="file-list" id="code-file-list">
+                  <!-- Populated via JS -->
+                </ul>
+              </div>
+              <!-- Code View Panel -->
+              <div class="code-main-view">
+                <div class="code-header-bar">
+                  <span id="active-file-name">agent_router.py</span>
+                  <button class="code-copy-btn" onclick="copyCodeWorkspace()">Copy Code</button>
+                </div>
+                <pre class="code-editor-pre"><code id="code-editor-body"></code></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. UI/UX Design Agent Workspace -->
+          <div class="workspace-panel" id="workspace-uiux">
+            <div class="uiux-dashboard">
+              <div class="uiux-controls">
+                <h4>Component Sandbox Settings</h4>
+                <div class="control-group">
+                  <label>Border Radius (<span id="val-radius">12px</span>)</label>
+                  <input type="range" id="slider-radius" min="0" max="40" value="12">
+                </div>
+                <div class="control-group">
+                  <label>Background Blur (<span id="val-blur">12px</span>)</label>
+                  <input type="range" id="slider-blur" min="0" max="30" value="12">
+                </div>
+                <div class="control-group">
+                  <label>Cyan Glow Intensity (<span id="val-glow">15px</span>)</label>
+                  <input type="range" id="slider-glow" min="0" max="40" value="15">
+                </div>
+                <div class="control-group">
+                  <label>Card Opacity (<span id="val-opacity">0.7</span>)</label>
+                  <input type="range" id="slider-opacity" min="10" max="100" value="70">
+                </div>
+              </div>
+              <div class="uiux-sandbox-view">
+                <h4>Live Visual Sandbox</h4>
+                <div class="sandbox-canvas-wrapper">
+                  <div class="sandbox-preview-card" id="sandbox-card">
+                    <span class="preview-badge">Telemetry Card</span>
+                    <h3>Futuristic Hud</h3>
+                    <p>Observe the live adjustment of CSS glassmorphic variables. Real-time rendering provides fluid visual verification.</p>
+                    <button class="sandbox-btn" id="sandbox-button">Sample Interface Trigger</button>
+                  </div>
+                </div>
+                <div class="sandbox-code-output">
+                  <h5>GENERATED CSS CODE:</h5>
+                  <pre><code id="sandbox-css-code"></code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Content Creation Agent Workspace -->
+          <div class="workspace-panel" id="workspace-content">
+            <div class="agent-panel-grid">
+              <div class="panel-section">
+                <h4>Premium Content Draft Synthesizer</h4>
+                <div class="content-options-row">
+                  <select id="content-template-select">
+                    <option value="newsletter">Product Launch Newsletter</option>
+                    <option value="blog">Technical Deep-Dive Blog</option>
+                    <option value="social">Multi-Thread Twitter Layout</option>
+                  </select>
+                  <button class="action-btn" onclick="generateContentDraft()">Synthesize Copy</button>
+                </div>
+                <div class="content-editor-wrapper">
+                  <div class="editor-metadata">
+                    <span><strong>Tone:</strong> Business Executive</span>
+                    <span><strong>Flesch Grade:</strong> 11.2</span>
+                    <span><strong>Est. Read Time:</strong> <span id="read-time-indicator">2 min</span></span>
+                  </div>
+                  <textarea id="content-editor-textarea" placeholder="Press Synthesize Copy to retrieve templates..."></textarea>
+                  <button class="action-btn right-align" onclick="copyContentText()">Copy to Clipboard</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Business Strategy Agent Workspace -->
+          <div class="workspace-panel" id="workspace-business">
+            <div class="agent-panel-grid">
+              <div class="panel-section">
+                <h4>Interactive Startup Roadmap</h4>
+                <p class="description">Click on any phase of the operational timeline to audit targeted KPIs, deliverables, and growth factors.</p>
+                <div class="roadmap-timeline">
+                  <div class="roadmap-node active" onclick="selectRoadmapNode(1)" id="rn-1">
+                    <div class="node-bullet">1</div>
+                    <div class="node-title">Ideation & Scope</div>
+                  </div>
+                  <div class="roadmap-line"></div>
+                  <div class="roadmap-node" onclick="selectRoadmapNode(2)" id="rn-2">
+                    <div class="node-bullet">2</div>
+                    <div class="node-title">Market Validation</div>
+                  </div>
+                  <div class="roadmap-line"></div>
+                  <div class="roadmap-node" onclick="selectRoadmapNode(3)" id="rn-3">
+                    <div class="node-bullet">3</div>
+                    <div class="node-title">MVP Launch</div>
+                  </div>
+                  <div class="roadmap-line"></div>
+                  <div class="roadmap-node" onclick="selectRoadmapNode(4)" id="rn-4">
+                    <div class="node-bullet">4</div>
+                    <div class="node-title">Scale & Funding</div>
+                  </div>
+                </div>
+                <div class="roadmap-details-box hud-inner-panel" id="roadmap-details-view">
+                  <!-- Load via app.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Finance Agent Workspace -->
+          <div class="workspace-panel" id="workspace-finance">
+            <div class="agent-panel-grid">
+              <div class="panel-section">
+                <h4>Interactive ROI & Burn Forecaster</h4>
+                <div class="finance-params">
+                  <div class="param-input">
+                    <label>Starting Capital ($)</label>
+                    <input type="number" id="fin-capital" value="100000">
+                  </div>
+                  <div class="param-input">
+                    <label>Monthly Burn ($)</label>
+                    <input type="number" id="fin-burn" value="8000">
+                  </div>
+                  <div class="param-input">
+                    <label>Revenue Per User ($/mo)</label>
+                    <input type="number" id="fin-rev-user" value="15">
+                  </div>
+                  <div class="param-input">
+                    <label>Monthly User Growth Rate (%)</label>
+                    <input type="number" id="fin-growth" value="25">
+                  </div>
+                  <button class="action-btn full-width" onclick="calculateFinanceForecast()">Generate 12-Month Projection</button>
+                </div>
+                <div class="finance-output-container">
+                  <div class="finance-chart-wrapper">
+                    <h5>Cash Reserves Over Time</h5>
+                    <canvas id="finance-chart" width="450" height="150"></canvas>
+                  </div>
+                  <div class="forecast-stats-grid" id="forecast-stats">
+                    <!-- Loaded dynamically -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8. Learning Agent Workspace -->
+          <div class="workspace-panel" id="workspace-learning">
+            <div class="agent-panel-grid">
+              <div class="panel-section">
+                <h4>Interactive Conceptual Sandbox Quizzes</h4>
+                <p>Complete deep-learning checkpoints curated by your personal tutor agent to test your skills.</p>
+                <div class="quiz-container hud-inner-panel" id="quiz-container">
+                  <!-- Generated by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 9. Automation Agent Workspace -->
+          <div class="workspace-panel" id="workspace-automation">
+            <div class="agent-panel-grid">
+              <div class="panel-section">
+                <h4>Workflow Node Connection Sandbox</h4>
+                <p class="description">Select automation triggers and security steps. Click nodes to toggle connection status in the active pipeline flow.</p>
+                <div class="automation-pipeline-editor">
+                  <div class="nodes-grid" id="automation-nodes-grid">
+                    <!-- Populated via JS -->
+                  </div>
+                  <div class="pipeline-summary hud-inner-panel" id="pipeline-summary-box">
+                    <h5>ACTIVE CONNECTIONS:</h5>
+                    <div id="pipeline-connections-list">No nodes selected.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 10. Cybersecurity Agent Workspace -->
+          <div class="workspace-panel" id="workspace-cybersecurity">
+            <div class="agent-panel-grid">
+              <div class="panel-section">
+                <h4>Intrusion Prevention & Vulnerability Audit</h4>
+                <div class="cyber-header-row">
+                  <button class="action-btn danger" onclick="runPortScanner()">Initiate Port Scanner Audit</button>
+                  <span class="threat-indicator green-text" id="threat-indicator-status">THREAT SCORE: NOMINAL (0/100)</span>
+                </div>
+                <div class="cyber-scan-dashboard">
+                  <div class="scan-logs-wrapper hud-inner-panel">
+                    <h5>PORT AUDIT LEDGER</h5>
+                    <table class="port-table">
+                      <thead>
+                        <tr>
+                          <th>PORT</th>
+                          <th>SERVICE</th>
+                          <th>STATUS</th>
+                          <th>VULNERABILITY DESCRIPTION / DETECTED ATTACK LAYER</th>
+                        </tr>
+                      </thead>
+                      <tbody id="cyber-port-table-body">
+                        <!-- Populated by JS -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 11. Personal Productivity Agent Workspace -->
+          <div class="workspace-panel" id="workspace-productivity">
+            <div class="agent-panel-grid productivity-layout">
+              <!-- Todo Panel -->
+              <div class="panel-section">
+                <h4>Interactive Task List</h4>
+                <div class="input-row">
+                  <input type="text" id="todo-input" placeholder="Schedule a new task...">
+                  <button class="action-btn" onclick="addTodoTask()">Queue Task</button>
+                </div>
+                <ul class="todo-list" id="todo-list-container">
+                  <!-- Load Todo items dynamically -->
+                </ul>
+              </div>
+              <!-- Habit Grid -->
+              <div class="panel-section">
+                <h4>Weekly Habit Grid Tracker</h4>
+                <p>Click boxes below to mark off daily habit completion metrics.</p>
+                <div class="habit-grid" id="habit-grid-container">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 12. AI Engineering Agent Workspace -->
+          <div class="workspace-panel" id="workspace-ai">
+            <div class="agent-panel-grid">
+              <div class="panel-section">
+                <h4>Retrieval-Augmented Generation (RAG) Playground</h4>
+                <p class="description">Tweak chunking sizes and overlaps to visualize the segmentation of documents in the Vector Store database.</p>
+                <div class="rag-controls">
+                  <div class="control-group">
+                    <label>Chunk Size (<span id="val-chunk-size">200 chars</span>)</label>
+                    <input type="range" id="slider-chunk-size" min="50" max="600" step="10" value="200">
+                  </div>
+                  <div class="control-group">
+                    <label>Chunk Overlap (<span id="val-chunk-overlap">40 chars</span>)</label>
+                    <input type="range" id="slider-chunk-overlap" min="0" max="150" step="5" value="40">
+                  </div>
+                </div>
+                <div class="rag-visualizer-split">
+                  <div class="document-section">
+                    <h5>SOURCE DOCUMENT</h5>
+                    <div class="doc-text-wrapper" id="rag-source-doc">
+                      Building a conversational AI agent requires integrating context retrieval pipelines, prompt routing vectors, and model API checkpoints. By segmenting data properly, the system finds semantic similarities quickly.
+                    </div>
+                  </div>
+                  <div class="chunks-section">
+                    <h5>VECTOR DB PIECES (CHUNKS)</h5>
+                    <div class="chunks-container" id="rag-chunks-container">
+                      <!-- Render chunks dynamically -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div> <!-- Viewport end -->
+      </main>
+
+      <!-- Right Column: Visualizer Core & System Telemetry -->
+      <aside class="right-telemetry-sidebar hud-panel">
+        
+        <!-- Jarvis Core -->
+        <div class="core-hologram-wrapper">
+          <h4>JARVIS CENTRAL CORE</h4>
+          <canvas id="core-hologram" width="220" height="220"></canvas>
+          <div class="core-details">
+            <p>INTELLIGENCE LEVEL: <span class="cyan-text">S-CLASS</span></p>
+            <p>COGNITION RATE: <span class="pulse-text">847 TFLOPS</span></p>
+          </div>
+        </div>
+
+        <!-- Terminal Logs -->
+        <div class="terminal-logs-wrapper">
+          <div class="terminal-header">
+            <span>SYSTEM CONSOLE FEED</span>
+            <span class="green-text pulse-text">● LIVE</span>
+          </div>
+          <div class="terminal-feed" id="terminal-feed-logs">
+            <!-- Simulated console telemetry streams here -->
+          </div>
+        </div>
+
+        <!-- System Alerts -->
+        <div class="alerts-wrapper">
+          <h4>THREAT LEVEL & ALERTS</h4>
+          <div class="alert-box low-threat" id="threat-indicator-box">
+            <div class="alert-title">LEVEL: MINIMAL</div>
+            <p id="threat-desc-text">All parameters check out stable. System firewalls operating securely.</p>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+
+  <script src="agent-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
